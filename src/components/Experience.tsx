@@ -1,32 +1,24 @@
 import React from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
 import { ExperienceContent } from "@/constants/resources";
 
 const Experience = () => {
   return (
-    <Card className="w-full  h-full bg-black text-white ">
-      <CardHeader>
-        <CardTitle className="font-bold text-2xl">Experience</CardTitle>
-      </CardHeader>
-      <CardDescription className="w-full h-full flex flex-col gap-5  items-center ">
+    <section className="w-full flex flex-col gap-5 py-2">
+      <h2 className="font-bold text-2xl">Experience</h2>
+      <div className="w-full flex flex-col gap-4">
         {ExperienceContent.map((item, key) => (
-          <Card key={key} className=" bg-black w-full sm:w-[80%] h-full text-white border">
-            <CardHeader className="">
-              <CardTitle className="font-bold text-xl">{item.title}</CardTitle>
-            </CardHeader>
-            <CardContent className="pl-10" charlen={50}>
-              <p className="text-lg text-gray-500">{item.description}</p>
-            </CardContent>
-          </Card>
+          <div
+            key={key}
+            className="bg-black w-full text-white border border-neutral-800 rounded-xl p-5 flex flex-col gap-2"
+          >
+            <h3 className="font-bold text-xl">{item.title}</h3>
+            <p className="text-base sm:text-lg text-gray-400">
+              {item.description}
+            </p>
+          </div>
         ))}
-      </CardDescription>
-    </Card>
+      </div>
+    </section>
   );
 };
 

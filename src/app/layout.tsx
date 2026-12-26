@@ -31,15 +31,15 @@ export default function RootLayout({
       <body
         className={`${geistSour.variable} ${geistMono.variable} antialiased`}
       >
-        <div className="flex w-full justify-center items-center  font-sour text-lg overflow-y-auto flex-wrap ">
-          <div className="w-full  md:w-4/5 flex flex-col gap-4 h-full p-4">
-            <div className="flex flex-col gap-6 items-center h-full mt-10  ">
+        <div className="min-h-screen w-full flex justify-center font-sour text-lg overflow-x-hidden">
+          <div className="w-full md:w-4/5 max-w-5xl flex flex-col justify-between gap-6 p-4 sm:p-6 pt-6 sm:pt-10">
+            <div className="flex flex-col gap-6 w-full flex-1">
               <Navigator />
-              {children}
-              <div className="flex w-full h-full">
-                <Footer />
-              </div>
+              <main className="w-full flex-1">{children}</main>
             </div>
+            <footer className="w-full pt-2">
+              <Footer />
+            </footer>
           </div>
         </div>
       </body>

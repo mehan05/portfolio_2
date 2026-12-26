@@ -6,31 +6,45 @@ import { usePathname } from "next/navigation";
 
 const Navigator = () => {
   const pathName = usePathname();
-  console.log(pathName);
-  const InsideProjectDetail = pathName.split("proof-of-work/")[1]||"";
+  const insideProjectDetail = pathName.split("proof-of-work/")[1] || "";
+
   return (
-    <div className="flex flex-col gap-2 sm:flex-row items-center w-full justify-between">
-      <div className="flex gap-2">
-        <a className="text-2xl font-semibold" href="https://x.com/mehan_05" target="blank">
+    <div className="flex flex-col gap-3 sm:flex-row items-center w-full justify-between">
+      <div className="flex gap-2 items-baseline flex-wrap justify-center sm:justify-start">
+        <a
+          className="text-2xl font-semibold hover:underline"
+          href="https://x.com/mehan_05"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           @mehan_05
         </a>
-        <div className="flex items-end text-lg">
+        <div className="text-lg text-gray-300">
           <p>[Mehan]</p>
         </div>
       </div>
 
-      <div className=" flex gap-5 items-center">
+      <div className="flex gap-4 sm:gap-5 items-center flex-wrap justify-center">
         <PlayAudio />
         {pathName === "/proof-of-work" ? (
-          <Link href="/" className="cursor-pointer py-1 px-2 border rounded-xl">
+          <Link
+            href="/"
+            className="cursor-pointer py-1 px-3 border border-white rounded-xl hover:bg-white hover:text-black transition-colors whitespace-nowrap"
+          >
             {"<="} Home
           </Link>
-        ) : !!InsideProjectDetail ?(
-          <Link href="/proof-of-work" className="cursor-pointer py-1 px-2 border rounded-xl">
+        ) : insideProjectDetail ? (
+          <Link
+            href="/proof-of-work"
+            className="cursor-pointer py-1 px-3 border border-white rounded-xl hover:bg-white hover:text-black transition-colors whitespace-nowrap"
+          >
             {"<="} Proof_of_work
           </Link>
-        ): (
-          <Link href="/proof-of-work" className="cursor-pointer py-1 px-2 border rounded-xl">
+        ) : (
+          <Link
+            href="/proof-of-work"
+            className="cursor-pointer py-1 px-3 border border-white rounded-xl hover:bg-white hover:text-black transition-colors whitespace-nowrap"
+          >
             Proof_of_work ={">"}
           </Link>
         )}

@@ -6,25 +6,16 @@ import Skills from "@/components/Skills";
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center  w-full h-full">
+    <div className="flex flex-col items-center w-full gap-7">
       <Header />
-      <div className="w-full border-t  border-white" />
-      <div className="flex justify-start items-center w-full mt-5">
-        <Skills />
+      <div className="w-full border-t border-white" />
+      <Skills />
+      <Experience />
+      <GIthubStats />
+      <div className="flex w-full justify-center items-center text-center px-2 py-2">
+        <p>~ Every great dev once googled &ldquo;how to center a div.&rdquo; ~</p>
       </div>
-
-      <div className="w-full h-auto scrollbar ">
-        <Experience />
-      </div>
-
-      <div className="w-full h-full  ">
-        <GIthubStats />
-      </div>
-
-      <div className="flex w-full h-full justify-center items-center mt-5 mb-5">
-        <p>~ Every great dev once googled “how to center a div.” ~</p>
-      </div>
-      <div className="w-full border-t h-full border-white" />
+      <div className="w-full border-t border-white" />
     </div>
   );
 }

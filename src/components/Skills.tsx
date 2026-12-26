@@ -1,73 +1,36 @@
 import React from "react";
-import { Modal, ModalTrigger } from "./ui/animated-modal";
-import { SkillsDetails } from "@/constants/resources";
-import Image from "next/image";
+import { SkillCategories } from "@/constants/resources";
 
 const Skills = () => {
   return (
-    <div className="flex  gap-6 pt-2 pb-2  h-full w-full px-5 ">
-      <div className="flex flex-col gap-7 h-full w-full ">
-        <div className="flex">
-          <p className="text-2xl font-semibold">
-            what's usually in my terminal:
-          </p>
-        </div>
-        <div className="flex pl-10 gap-10 w-full h-full">
-          <SkillsCard />
-        </div>
+    <section className="flex flex-col gap-5 py-2 w-full">
+      <h2 className="text-2xl font-semibold">
+        what&apos;s usually in my terminal:
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+        {SkillCategories.map((group) => (
+          <div
+            key={group.category}
+            className="border border-neutral-800 hover:border-neutral-600 rounded-xl p-4 bg-neutral-950/60 transition-colors"
+          >
+            <h3 className="text-base sm:text-lg font-semibold text-white mb-3">
+              {group.category}
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {group.items.map((skill) => (
+                <span
+                  key={skill}
+                  className="px-3 py-1 text-sm sm:text-base rounded-md bg-gray-800/90 hover:bg-gray-700 text-gray-100 border border-neutral-700 transition-colors"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
 
 export default Skills;
-
-const SkillsCard = () => {
-  return (
-    <Modal>
-      <div className="flex flex-wrap gap-5">
-        {SkillsDetails.map((item, key) => {
-          return (
-            <ModalTrigger
-              key={key}
-              className={` bg-gray-700  text-white flex justify-center group/modal-btn`}
-            >
-              <span className="group-hover/modal-btn:translate-x-40 text-center transition duration-500">
-                {item.skillName}
-              </span>
-              <div className="-translate-x-40 group-hover/modal-btn:translate-x-0 flex items-center justify-center absolute inset-0 transition duration-500 text-white z-20">
-                {Array.isArray(item.logo) ? (
-                  <div className="flex gap-1">
-                    {item.logo.map((logo, logoIndex) => (
-                      <React.Fragment key={logoIndex}>
-                        {
-                          <Image
-                            src={logo}
-                            width={30}
-                            height={30}
-                            className="contrast-100"
-                            alt={item.skillName}
-                          />
-                        }
-                      </React.Fragment>
-                    ))}
-                  </div>
-                ) : (
-                  <Image
-                    src={item.logo as string}
-                    width={30}
-                    className={`${
-                      item.skillName == "Next.js" ? "contrast-1" : ""
-                    }`}
-                    height={30}
-                    alt={item.skillName}
-                  />
-                )}
-              </div>
-            </ModalTrigger>
-          );
-        })}
-      </div>
-    </Modal>
-  );
-};
