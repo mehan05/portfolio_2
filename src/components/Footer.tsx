@@ -1,5 +1,7 @@
 import { githubLogo, linkedInLogo, mail, xLogo } from "@/constants/imageUrls";
+import { FileText } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const Footer = () => {
@@ -46,6 +48,14 @@ const Footer = () => {
         >
           <Image src={mail} width={28} height={28} alt="Email" className="invert" />
         </a>
+        <Link
+          href="/cv"
+          aria-label="View CV"
+          title="View CV"
+          className="text-white hover:opacity-80 transition-opacity"
+        >
+          <FileText className="w-6 h-6" />
+        </Link>
       </div>
     </div>
   );

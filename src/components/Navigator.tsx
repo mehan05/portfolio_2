@@ -24,8 +24,16 @@ const Navigator = () => {
         </div>
       </div>
 
-      <div className="flex gap-4 sm:gap-5 items-center flex-wrap justify-center">
+      <div className="flex gap-3 sm:gap-4 items-center flex-wrap justify-center">
         <PlayAudio />
+        {pathName !== "/cv" && (
+          <Link
+            href="/cv"
+            className="cursor-pointer py-1 px-3 border border-neutral-700 hover:border-white rounded-xl hover:bg-white hover:text-black transition-colors whitespace-nowrap"
+          >
+            CV
+          </Link>
+        )}
         {pathName === "/proof-of-work" ? (
           <Link
             href="/"
@@ -33,6 +41,21 @@ const Navigator = () => {
           >
             {"<="} Home
           </Link>
+        ) : pathName === "/cv" ? (
+          <>
+            <Link
+              href="/proof-of-work"
+              className="cursor-pointer py-1 px-3 border border-neutral-700 hover:border-white rounded-xl hover:bg-white hover:text-black transition-colors whitespace-nowrap"
+            >
+              Proof_of_work ={">"}
+            </Link>
+            <Link
+              href="/"
+              className="cursor-pointer py-1 px-3 border border-white rounded-xl hover:bg-white hover:text-black transition-colors whitespace-nowrap"
+            >
+              {"<="} Home
+            </Link>
+          </>
         ) : insideProjectDetail ? (
           <Link
             href="/proof-of-work"

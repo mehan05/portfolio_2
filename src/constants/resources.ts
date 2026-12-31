@@ -16,8 +16,9 @@ export interface ProjectItem {
   imageUrl: string;
 }
 
-export const ProfileImageUrl =
-  "https://avatars.githubusercontent.com/u/115608700?s=400&u=bf831a92813772fb388568f5227f3dc68debead7&v=4";
+export const ProfileImageUrl = "/20251204_1255481.jpg";
+
+export const CvPdfUrl = "/mehan_cv_new.pdf";
 
 export const IntroParagraphs: string[] = [
   "Computer Science graduate specialising in Information Science and Engineering, with professional experience in full-stack development, AWS, and DevOps.",
